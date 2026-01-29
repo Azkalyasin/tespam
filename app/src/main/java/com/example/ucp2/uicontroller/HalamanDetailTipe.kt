@@ -1,5 +1,6 @@
 package com.example.ucp2.uicontroller
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -7,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
@@ -50,6 +50,7 @@ import kotlinx.coroutines.launch
 fun HalamanDetailTipe(
     navigateBack: () -> Unit,
     navigateToEditTipe: () -> Unit,
+    onMobilClick: (Int) -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: DetailViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
@@ -147,7 +148,10 @@ fun HalamanDetailTipe(
                 }
             } else {
                 items(uiState.daftarMobil) { mobil ->
-                    MobilItemCard(mobil = mobil)
+                    MobilItemCard(
+                        mobil = mobil,
+                        onClick = { onMobilClick(mobil.id) }
+                    )
                 }
             }
         }
@@ -221,10 +225,13 @@ fun DeleteConfirmationDialog(
 @Composable
 fun MobilItemCard(
     mobil: Mobil,
+    onClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Card(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable { onClick() },
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Row(

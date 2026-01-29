@@ -58,6 +58,9 @@ fun PengelolaHalaman(navController: NavHostController = rememberNavController())
                     navigateBack = { navController.popBackStack() },
                     navigateToEditTipe = { 
                         navController.navigate("edit_tipe/$it") 
+                    },
+                    onMobilClick = { mobilId ->
+                        navController.navigate("detail_mobil/$mobilId")
                     }
                 )
             }
@@ -74,6 +77,24 @@ fun PengelolaHalaman(navController: NavHostController = rememberNavController())
                 navigateBack = { navController.popBackStack() },
                 onNavigateUp = { navController.navigateUp() }
             )
+        }
+
+        // Halaman Detail Mobil dengan parameter ID
+        composable(
+            route = "detail_mobil/{mobilId}",
+            arguments = listOf(navArgument("mobilId") {
+                type = NavType.IntType
+            })
+        ) { backStackEntry ->
+            val mobilId = backStackEntry.arguments?.getInt("mobilId")
+            mobilId?.let {
+                HalamanDetailMobil(
+                    navigateBack = { navController.popBackStack() },
+                    navigateToEditMobil = {
+                        navController.navigate("edit_mobil/$it")
+                    }
+                )
+            }
         }
     }
 }

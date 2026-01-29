@@ -4,7 +4,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -12,14 +11,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.DirectionsCar
+import androidx.compose.material.icons.filled.Category
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -35,7 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ucp2.R
-import com.example.ucp2.room.Mobil
+import com.example.ucp2.room.Tipe
 import com.example.ucp2.viewmodel.HomeViewModel
 import com.example.ucp2.viewmodel.provider.PenyediaViewModel
 
@@ -49,7 +47,6 @@ fun HalamanHome(
     viewModel: HomeViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
-    val searchQuery by viewModel.searchQuery.collectAsState()
     val uiState by viewModel.uiState.collectAsState()
 
     Scaffold(
@@ -80,22 +77,18 @@ fun HalamanHome(
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            // Search Field
-            OutlinedTextField(
-                value = searchQuery,
-                onValueChange = { viewModel.onSearchQueryChange(it) },
-                label = { Text("Cari mobil (tipe, merek, atau model)") },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(dimensionResource(id = R.dimen.padding_medium)),
-                singleLine = true
+            // Header
+            Text(
+                text = "Daftar Tipe Mobil",
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_medium))
             )
             
             // Body Content
             BodyHome(
-                listMobil = uiState.listMobil,
+                listTipe = uiState.listTipe,
                 modifier = Modifier.fillMaxSize(),
-                onMobilClick = onDetailClick
+                onTipeClick = onDetailClick
             )
         }
     }
@@ -103,31 +96,31 @@ fun HalamanHome(
 
 @Composable
 fun BodyHome(
-    listMobil: List<Mobil>,
+    listTipe: List<Tipe>,
     modifier: Modifier = Modifier,
-    onMobilClick: (Int) -> Unit = {}
+    onTipeClick: (Int) -> Unit = {}
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_medium))
     ) {
-        if (listMobil.isEmpty()) {
+        if (listTipe.isEmpty()) {
             Column(
                 modifier = Modifier.fillMaxSize(),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
                 Text(
-                    text = stringResource(id = R.string.deskripsi_no_item),
+                    text = "Belum ada tipe mobil. Tambahkan tipe terlebih dahulu.",
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.titleLarge
                 )
             }
         } else {
-            ListMobil(
-                listMobil = listMobil,
+            ListTipe(
+                listTipe = listTipe,
                 onItemClick = {
-                    onMobilClick(it.id)
+                    onTipeClick(it.id)
                 },
                 modifier = Modifier.fillMaxSize()
             )
@@ -136,18 +129,18 @@ fun BodyHome(
 }
 
 @Composable
-fun ListMobil(
-    listMobil: List<Mobil>,
-    onItemClick: (Mobil) -> Unit,
+fun ListTipe(
+    listTipe: List<Tipe>,
+    onItemClick: (Tipe) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_small))
     ) {
-        items(items = listMobil, key = { it.id }) {
-            DataMobil(
-                mobil = it,
+        items(items = listTipe, key = { it.id }) {
+            DataTipe(
+                tipe = it,
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { onItemClick(it) }
@@ -157,8 +150,8 @@ fun ListMobil(
 }
 
 @Composable
-fun DataMobil(
-    mobil: Mobil,
+fun DataTipe(
+    tipe: Tipe,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -172,28 +165,23 @@ fun DataMobil(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
         ) {
-            // Icon Mobil
+            // Icon Tipe
             Icon(
-                imageVector = Icons.Default.DirectionsCar,
+                imageVector = Icons.Default.Category,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(end = dimensionResource(id = R.dimen.padding_small))
             )
             
-            // Informasi Mobil
+            // Informasi Tipe
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = mobil.namaModel,
+                    text = tipe.namaTipe,
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Merek: ${mobil.merek}",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    text = "Tahun: ${mobil.tahun}",
+                    text = "ID: ${tipe.id}",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
