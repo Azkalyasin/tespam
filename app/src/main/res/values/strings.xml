@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Manajemen Mobil</string>
+    
+    <!-- Navigation -->
+    <string name="entry_mobil">Tambah Mobil</string>
+    <string name="entry_tipe">Tambah Tipe</string>
+    <string name="detail_tipe">Detail Tipe</string>
+    <string name="edit_tipe">Edit Tipe</string>
+    <string name="back">Kembali</string>
+    
+    <!-- Form Labels -->
+    <string name="namaT">Nama Tipe</string>
+    <string name="namaM">Nama Model</string>
+    <string name="merek">Merek</string>
+    <string name="tahun">Tahun Produksi</string>
+    <string name="tanggal">Tanggal Masuk</string>
+    
+    <!-- Actions -->
+    <string name="btn_submit">Simpan</string>
+    <string name="btn_update">Update</string>
+    <string name="required_field">* Field wajib diisi</string>
+    
+    <!-- Messages -->
+    <string name="deskripsi_no_item">Belum ada data mobil</string>
+</resources>
